@@ -38,7 +38,7 @@ export default async function ProjectPage({ params }: Props) {
     ? Math.min(...areas) === Math.max(...areas)
       ? formatSqft(areas[0])
       : `${Math.min(...areas).toLocaleString("en-IN")}–${formatSqft(Math.max(...areas))}`
-    : "On request";
+    : p.configurations.find((c) => c.areaNote)?.areaNote ?? "On request";
   const hasPlans = p.configurations.some((c) => c.floorPlan);
   const similar = similarProjects(site.projects, p);
   const { whatsapp } = site.contact;
@@ -96,6 +96,22 @@ export default async function ProjectPage({ params }: Props) {
               <p className="lead">{p.summary}</p>
             </section>
 
+            {p.videos && p.videos.length > 0 && (
+              <section aria-labelledby="vid">
+                <h2 id="vid" className="h3">Video</h2>
+                <div className="video-grid">
+                  {p.videos.map((v) => (
+                    <figure key={v.src}>
+                      <video controls muted playsInline preload="none" poster={v.poster} width={v.width} height={v.height} aria-label={v.title}>
+                        <source src={v.src} type="video/mp4" />
+                      </video>
+                      <figcaption>{v.title}</figcaption>
+                    </figure>
+                  ))}
+                </div>
+              </section>
+            )}
+
             {p.specs && p.specs.length > 0 && (
               <section aria-labelledby="specs">
                 <h2 id="specs" className="h3">Property details</h2>
@@ -115,7 +131,7 @@ export default async function ProjectPage({ params }: Props) {
                   <thead>
                     <tr>
                       <th scope="col">Configuration</th>
-                      <th scope="col">Carpet area</th>
+                      <th scope="col">{areas.length ? "Carpet area" : "Area"}</th>
                       <th scope="col">Starting price</th>
                       <th scope="col">Floor plan</th>
                     </tr>
@@ -124,7 +140,7 @@ export default async function ProjectPage({ params }: Props) {
                     {p.configurations.map((c) => (
                       <tr key={c.label}>
                         <th scope="row">{c.label}</th>
-                        <td>{c.carpetAreaSqft ? formatSqft(c.carpetAreaSqft) : "To be confirmed"}</td>
+                        <td>{c.carpetAreaSqft ? formatSqft(c.carpetAreaSqft) : c.areaNote ?? "To be confirmed"}</td>
                         <td>{c.priceFromInr ? formatInr(c.priceFromInr) : "On request"}</td>
                         <td>
                           {c.floorPlan ? (

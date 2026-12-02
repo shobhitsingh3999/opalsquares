@@ -13,6 +13,8 @@ export type Configuration = {
   label: string;
   /** RERA carpet area in sq ft. null = not yet confirmed. */
   carpetAreaSqft: number | null;
+  /** Shown in the area column when there is no carpet area, e.g. "Plot about 2,500 sq yd". */
+  areaNote?: string;
   /** Starting price in rupees (e.g. 9200000 for ₹92 lakh). null = price on request. */
   priceFromInr: number | null;
   /** Optional floor plan image. */
@@ -53,6 +55,8 @@ export type Project = {
   configurations: Configuration[];
   /** First image is the card image. */
   images: SiteImage[];
+  /** Short clips shown under the overview. Files live in /public/videos (H.264 MP4, no audio). */
+  videos?: { src: string; poster: string; title: string; width: number; height: number }[];
   amenities: string[];
   location: {
     address: string | null;
