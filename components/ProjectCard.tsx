@@ -7,7 +7,7 @@ import { IconPin } from "./Icons";
 
 function areaRange(p: Project) {
   const a = p.configurations.map((c) => c.carpetAreaSqft).filter((v): v is number => !!v);
-  if (!a.length) return null;
+  if (!a.length) return p.configurations.find((c) => c.areaNote)?.areaNote ?? null;
   const lo = Math.min(...a);
   const hi = Math.max(...a);
   return lo === hi ? formatSqft(lo) : `${lo.toLocaleString("en-IN")}–${formatSqft(hi)}`;

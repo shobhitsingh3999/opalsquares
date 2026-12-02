@@ -988,3 +988,9 @@ h1, h2, h3, h4, .h2, .h3, .card-title, .project-title, .footer-cta-title, .form-
 }
 
 .area-card .area-name { line-height: 1.15; }
+
+/* Project videos (portrait phone clips) */
+.video-grid { display: flex; flex-wrap: wrap; gap: 16px; }
+.video-grid figure { margin: 0; width: min(100%, 300px); }
+.video-grid video { display: block; width: 100%; height: auto; border-radius: var(--radius); background: #000; }
+.video-grid figcaption { margin-top: 8px; font-size: 14px; }
